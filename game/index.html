@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Clockmaker's Last Day — a point and click game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #17100c; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #f3e6cf; }
+  #stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); margin: 0 auto; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #topbar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: baseline; padding: 10px 16px; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+  #topbar .title { font-size: 20px; font-weight: bold; letter-spacing: .5px; }
+  #topbar .objective { font-size: 13px; font-style: italic; opacity: .92; }
+  #topbar .timer { font-size: 14px; font-variant-numeric: tabular-nums; }
+  #tooltip { position: absolute; display: none; pointer-events: none; background: rgba(20,12,6,.92); border: 1px solid #c9a86a; color: #ffe9b8; padding: 3px 9px; border-radius: 4px; font-size: 13px; white-space: nowrap; transform: translate(-50%, -140%); z-index: 5; }
+  #dialogue { position: absolute; left: 6%; right: 34%; bottom: 76px; min-height: 64px; background: rgba(24,14,7,.93); border: 1px solid #c9a86a; border-radius: 8px; padding: 10px 16px 12px; cursor: pointer; display: none; box-shadow: 0 4px 18px rgba(0,0,0,.5); z-index: 4; }
+  #dialogue .speaker { color: #ffcf7d; font-weight: bold; font-size: 14px; letter-spacing: .5px; }
+  #dialogue .line { font-size: 16px; line-height: 1.45; margin-top: 2px; }
+  #dialogue .next { text-align: right; font-size: 11px; color: #c9a86a; }
+  #inventory { position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; display: flex; gap: 10px; background: rgba(24,14,7,.9); border: 1px solid #8a6d3b; border-radius: 8px; padding: 7px 12px; z-index: 4; }
+  #inventory .slot { width: 52px; height: 44px; border: 1px dashed #6b5233; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+  #inventory .slot.filled { border-style: solid; border-color: #c9a86a; background: rgba(201,168,106,.12); }
+  #inventory .slot.selected { outline: 2px solid #ffd97a; background: rgba(255,217,122,.22); }
+  #inventory .slot svg { width: 30px; height: 26px; }
+  #inventory .slot .iname { font-size: 9px; color: #e8d5a8; line-height: 1; margin-top: 1px; }
+  #inventory .slot.empty .iname { color: #7a6748; }
+  #inventory .hint { align-self: center; font-size: 11px; font-style: italic; color: #b49b6d; max-width: 170px; line-height: 1.3; }
+  #ending { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(10,6,3,.72); z-index: 6; }
+  #ending .card { background: #241608; border: 2px solid #c9a86a; border-radius: 12px; padding: 28px 40px; text-align: center; box-shadow: 0 8px 40px rgba(0,0,0,.7); }
+  #ending h1 { margin: 0 0 8px; color: #ffcf7d; font-size: 30px; }
+  #ending p { margin: 6px 0; font-size: 16px; }
+  #ending button { margin-top: 14px; font-family: inherit; font-size: 15px; padding: 8px 22px; border-radius: 6px; border: 1px solid #c9a86a; background: #3a2408; color: #ffe9b8; cursor: pointer; }
+  #ending button:hover { background: #54350d; }
+  #help { position: absolute; right: 12px; bottom: 14px; font-size: 11px; color: #d8c49a; opacity: .75; text-shadow: 0 1px 2px #000; z-index: 3; pointer-events: none; text-align: right; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="The Clockmaker's Last Day: a point and click game. Mira must wake the town clock before the festival bell."></canvas>
+  <div id="topbar">
+    <span class="title">The Clockmaker&rsquo;s Last Day</span>
+    <span class="objective">Wake the town clock before the festival bell rings at six.</span>
+    <span class="timer" id="timer">00:00</span>
+  </div>
+  <div id="tooltip"></div>
+  <div id="dialogue"><div class="speaker"></div><div class="line"></div><div class="next">click to continue &#9656;</div></div>
+  <div id="inventory"></div>
+  <div id="help">Left-click: use &middot; Right-click: examine &middot; Click an item, then an object</div>
+  <div id="ending"><div class="card">
+    <h1>The town clock lives again!</h1>
+    <p id="ending-sub">The bell rings over the rooftops as the festival begins.</p>
+    <p id="ending-stats"></p>
+    <button id="again">Play again</button>
+  </div></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
